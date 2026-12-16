@@ -108,10 +108,14 @@ html {
   background: transparent;
 }
 
-/* Firefox only */
+
 @supports not selector(::-webkit-scrollbar) {
   html {
     scrollbar-width: thin;
     scrollbar-color: #1a1a1a transparent;
   }
+}
+
+button {
+  cursor: pointer;
 }

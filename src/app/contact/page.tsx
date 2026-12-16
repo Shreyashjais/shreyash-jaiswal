@@ -19,7 +19,6 @@ export default function ContactPage() {
       </PageIntro>
       <section className="wrap grid gap-16 pb-28 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
-          {/* ✏️ Edit email and profile links in src/lib/site.ts */}
           <ul className="border-t border-ink/15 text-base">
             <li><Link href={`mailto:${siteConfig.email}`} className={linkClass}>{siteConfig.email}</Link></li>
             <li><Link href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>LinkedIn</Link></li>

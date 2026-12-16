@@ -1,7 +1,4 @@
-/**
- * Central site configuration.
- * ✏️ REPLACE the placeholder values below with your real information.
- */
+
 export const siteConfig = {
   name: "Shreyash Jaiswal",
   wordmark: "SHREYASH JAISWAL",
@@ -9,14 +6,10 @@ export const siteConfig = {
   tagline: "Full Stack Developer | UI-focused Web Engineer",
   description:
     "Full-stack developer building polished, premium user interfaces and the backend systems behind them.",
-  // ✏️ Your production URL (used for metadata / Open Graph).
-  url: "https://example.com",
-  // ✏️ Your real email address.
-  email: "hello@example.com",
-  // ✏️ Your real profile links.
-  linkedin: "https://www.linkedin.com/in/your-handle",
-  github: "https://github.com/your-handle",
-  // ✏️ Add your portrait to /public/images/profile/ and set the path, e.g. "/images/profile/portrait.jpg".
+  url: "https://shreyashjaiswal.com",
+  email: "shreyashjais09@gmail.com",
+  linkedin: "https://www.linkedin.com/in/shreyash-jaiswal-0873a11a6/",
+  github: "https://github.com/Shreyashjais",
   portrait: undefined as string | undefined,
   aboutPhoto: undefined as string | undefined,
   intro:

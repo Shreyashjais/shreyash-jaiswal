@@ -5,11 +5,6 @@ import { siteConfig } from "@/lib/site";
 
 const fieldClass =
   "w-full border-0 border-b border-ink/30 bg-transparent py-3 text-base outline-none transition-colors placeholder:text-stone focus:border-vermilion";
-
-/**
- * UI-only form: on submit it opens the visitor's email client addressed to siteConfig.email.
- * ✏️ To send through a backend or service (Resend, Formspree, an Express route…), replace `handleSubmit`.
- */
 export function ContactForm() {
   const [sent, setSent] = useState(false);
 
