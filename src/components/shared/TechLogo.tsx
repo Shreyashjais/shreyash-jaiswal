@@ -5,14 +5,9 @@ import type { LogoId } from "@/types";
 interface TechLogoProps {
   id: LogoId;
   size?: number;
-  /** Show the technology name beside the logo. */
   showName?: boolean;
 }
 
-/**
- * Official brand logo (Simple Icons), drawn in ink and revealing its brand colour on hover.
- * Falls back to a monogram or a custom SVG from /public/logos when no official icon exists.
- */
 export function TechLogo({ id, size = 28, showName = true }: TechLogoProps) {
   const logo = logos[id];
 
@@ -27,7 +22,7 @@ export function TechLogo({ id, size = 28, showName = true }: TechLogoProps) {
         height={size}
         fill="currentColor"
         aria-hidden="true"
-        className="transition-colors duration-300 group-hover/logo:text-[var(--brand)]"
+        className="transition-colors duration-300 group-hover/logo:text-(--brand)"
       >
         <path d={logo.icon.path} />
       </svg>
