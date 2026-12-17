@@ -13,7 +13,6 @@ export default function ExperiencePage() {
     <>
       <PageIntro label="Experience" title="Where I’ve worked" />
       <section className="wrap pb-28">
-       
         <ExperienceTimeline entries={experience} />
       </section>
     </>

@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { MediaFrame } from "@/components/shared/MediaFrame";
 import { Reveal } from "@/components/shared/Reveal";
 import { TechLogo } from "@/components/shared/TechLogo";
-import { VideoBlock } from "@/components/shared/VideoBlock";
 import { getAdjacentProjects } from "@/lib/projects";
 import type { Media, Project } from "@/types";
 import { BulletList, CaseStudySection, EmptyNote } from "./CaseStudySection";
@@ -16,20 +15,15 @@ const slot = (project: Project, file: string, label: string): Media => ({
 export function CaseStudy({ project }: { project: Project }) {
   const { prev, next } = getAdjacentProjects(project.slug);
 
-  // Placeholders appear only until you add real media in src/data/projects.ts.
   const screenshots = project.screenshots.length
     ? project.screenshots
     : [slot(project, "screenshot-1.jpg", "full-width screenshot"), slot(project, "screenshot-2.jpg", "full-width screenshot")];
   const galleries = project.galleries.length
     ? project.galleries
     : [{ title: "Gallery", images: [slot(project, "gallery-1.jpg", "gallery image"), slot(project, "gallery-2.jpg", "gallery image"), slot(project, "gallery-3.jpg", "gallery image")] }];
-  const videos = project.videos.length
-    ? project.videos
-    : [{ title: `${project.title} walkthrough`, hint: `/videos/${project.slug}.mp4` }];
 
   return (
     <article>
-      {/* 1. Hero */}
       <header className="wrap pt-36 md:pt-44">
         <p className="label-mono mb-6">{project.category}</p>
         <h1 className="headline max-w-6xl text-[clamp(3rem,9.5vw,9rem)]">{project.title}</h1>
@@ -38,8 +32,6 @@ export function CaseStudy({ project }: { project: Project }) {
       <div className="wrap mt-14">
         <MediaFrame media={project.hero} aspect="16 / 9" priority sizes="100vw" />
       </div>
-
-      {/* 3. Project information and role */}
       <section className="wrap mt-14 md:mt-20">
         <dl className="grid grid-cols-2 gap-x-8 gap-y-8 border-t border-ink/15 pt-6 md:grid-cols-4">
           <div>
@@ -56,7 +48,7 @@ export function CaseStudy({ project }: { project: Project }) {
           </div>
           <div>
             <dt className="label-mono mb-2">Links</dt>
-            <dd className="flex flex-col gap-1">
+            <dd className="flex flex-col gap-1 ">
               {project.links.live ? (
                 <Link href={project.links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline-offset-4 hover:underline">
                   Live site <ArrowUpRight size={14} />
@@ -73,7 +65,6 @@ export function CaseStudy({ project }: { project: Project }) {
         </dl>
       </section>
 
-      {/* 2. Overview */}
       <div className="mt-14 md:mt-20">
         <CaseStudySection title="Overview">
           {project.overview ? (
@@ -83,8 +74,6 @@ export function CaseStudy({ project }: { project: Project }) {
           )}
         </CaseStudySection>
       </div>
-
-      {/* 4. Technology stack */}
       <CaseStudySection title="Technology stack">
         {project.technologies.length ? (
           <ul className="flex flex-wrap gap-x-10 gap-y-6">
@@ -96,8 +85,6 @@ export function CaseStudy({ project }: { project: Project }) {
           <EmptyNote>Add logo ids to <code className="font-mono">technologies</code> in src/data/projects.ts.</EmptyNote>
         )}
       </CaseStudySection>
-
-      {/* 5. Full-width screenshots */}
       <section className="wrap space-y-10 border-t border-ink/15 py-14 md:space-y-16 md:py-20" aria-label="Screenshots">
         {screenshots.map((shot, i) => (
           <figure key={shot.src ?? shot.hint ?? i}>
@@ -106,8 +93,6 @@ export function CaseStudy({ project }: { project: Project }) {
           </figure>
         ))}
       </section>
-
-      {/* 6. Galleries */}
       {galleries.map((gallery, g) => (
         <section key={gallery.title ?? g} className="wrap border-t border-ink/15 py-14 md:py-20" aria-label={gallery.title ?? "Gallery"}>
           {gallery.title ? <h2 className="headline mb-8 text-[clamp(1.75rem,3.2vw,2.75rem)]">{gallery.title}</h2> : null}
@@ -120,22 +105,9 @@ export function CaseStudy({ project }: { project: Project }) {
           </div>
         </section>
       ))}
-
-      {/* 7. Video */}
-      <section className="wrap space-y-10 border-t border-ink/15 py-14 md:py-20" aria-label="Videos">
-        {videos.map((video) => (
-          <Reveal key={video.src ?? video.hint ?? video.title}>
-            <VideoBlock video={video} />
-          </Reveal>
-        ))}
-      </section>
-
-      {/* 8. Key features */}
       <CaseStudySection title="Key features">
         {project.features.length ? <BulletList items={project.features} /> : <EmptyNote>Add items to <code className="font-mono">features</code>.</EmptyNote>}
       </CaseStudySection>
-
-      {/* 9. Technical implementation */}
       <CaseStudySection title="Technical implementation">
         {project.implementation.length ? <BulletList items={project.implementation} /> : <EmptyNote>Add items to <code className="font-mono">implementation</code>.</EmptyNote>}
       </CaseStudySection>

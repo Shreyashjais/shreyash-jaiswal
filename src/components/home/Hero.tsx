@@ -10,13 +10,7 @@ import { siteConfig } from "@/lib/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-function Line({
-  children,
-  delay,
-}: {
-  children: string;
-  delay: number;
-}) {
+function Line({ children, delay }: { children: string; delay: number }) {
   return (
     <span className="block overflow-hidden pb-[0.08em]">
       <motion.span
@@ -39,12 +33,10 @@ export function Hero() {
       <div className="wrap flex flex-col justify-between gap-12 pb-12 pt-32 lg:min-h-svh lg:pb-10 lg:pt-28">
         <div className="lg:max-w-[min(48rem,50vw)]">
           <p className="label-mono mb-6">{siteConfig.role}</p>
-
           <h1 className="headline text-[clamp(3.4rem,9.4vw,7rem)]">
             <Line delay={0.1}>{first}</Line>
             <Line delay={0.22}>{last}</Line>
           </h1>
-
           <motion.p
             className="mt-8 max-w-md text-base text-ink/80"
             initial={{ opacity: 0, y: 12 }}
@@ -83,10 +75,7 @@ export function Hero() {
             ))}
           </ul>
 
-          <div
-            className="hidden items-center gap-3 sm:flex"
-            aria-hidden="true"
-          >
+          <div className="hidden items-center gap-3 sm:flex" aria-hidden="true">
             <span className="label-mono">Scroll</span>
             <span className="relative block h-10 w-px overflow-hidden bg-ink/20">
               <span className="scroll-cue absolute inset-0 block bg-ink" />
@@ -94,8 +83,8 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <div className="relative flex min-h-[65svh] items-end justify-center bg-vermilion px-6 pt-28 lg:absolute lg:inset-y-0 lg:right-0 lg:min-h-0 lg:w-[42.5%] lg:px-14">
-        <div className="w-full max-w-md lg:max-w-lg">
+      <div className="relative flex min-h-[65svh] items-end justify-center bg-vermilion px-6 pt-28 lg:absolute lg:inset-y-0 lg:right-0 lg:min-h-0 lg:w-[42.5%] lg:px-14 lg:pb-12">
+        <div className="relative w-full max-w-md overflow-hidden lg:max-w-lg lg:-translate-y-10">
           <MediaFrame
             media={{
               src: siteConfig.portrait,

@@ -1,7 +1,8 @@
-
+"use client"
 import { TechLogo } from "@/components/shared/TechLogo";
 import { Reveal } from "@/components/shared/Reveal";
 import type { ExperienceEntry } from "@/types";
+import { useState } from "react";
 
 interface ExperienceTimelineProps {
   entries: ExperienceEntry[];
@@ -16,16 +17,18 @@ function TechStack({
   if (!technologies?.length) return null;
 
   return (
-    <ul className="flex flex-wrap items-center gap-x-6 gap-y-4">
+    <ul className="flex flex-wrap items-center justify-start gap-x-7 gap-y-5">
       {technologies.map((id) => (
-        <li key={id}>
+        <li
+          key={id}
+          className="flex items-center justify-center"
+        >
           <TechLogo id={id} size={22} />
         </li>
       ))}
     </ul>
   );
 }
-
 
 function Detail({
   title,
@@ -62,6 +65,7 @@ function Detail({
   );
 }
 
+
 function ProjectCard({
   project,
   index,
@@ -69,9 +73,20 @@ function ProjectCard({
   project: NonNullable<ExperienceEntry["projects"]>[number];
   index: number;
 }) {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <details className="group border border-ink/10 bg-white/40 transition-colors duration-300 open:bg-white/70 hover:border-ink/25">
-      <summary className="flex cursor-pointer list-none items-center gap-4 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
+    <div
+      className={`group border border-ink/10 bg-white/40 transition-colors duration-300 hover:border-ink/25 ${
+        isOpen ? "bg-white/70" : ""
+      }`}
+    >
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-expanded={isOpen}
+        className="flex w-full cursor-pointer items-center gap-4 p-5 text-left sm:p-6"
+      >
         <span className="font-mono text-xs text-vermilion">
           {String(index + 1).padStart(2, "0")}
         </span>
@@ -80,43 +95,62 @@ function ProjectCard({
           <h5 className="text-lg font-medium tracking-tight text-ink sm:text-xl">
             {project.name}
           </h5>
+
           <p className="mt-1 text-xs text-stone">
             {project.technologies.length} technologies
           </p>
         </div>
-
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-ink/15 text-xl text-ink/70 transition-all duration-300 group-open:rotate-45 group-open:border-vermilion group-open:text-vermilion">
+        <span
+          className={`flex size-9 shrink-0 items-center justify-center rounded-full border text-xl text-ink/70 transition-all duration-300 ease-in-out ${
+            isOpen
+              ? "rotate-45 border-vermilion text-vermilion"
+              : "rotate-0 border-ink/15"
+          }`}
+        >
           +
         </span>
-      </summary>
+      </button>
+      <div
+        className={`grid transition-[grid-template-rows] duration-500 ease-in-out motion-reduce:transition-none ${
+          isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div
+            className={`border-t border-ink/10 px-5 pb-6 pt-5 transition-all duration-500 ease-in-out motion-reduce:transition-none sm:px-6 ${
+              isOpen
+                ? "translate-y-0 opacity-100"
+                : "-translate-y-2 opacity-0"
+            }`}
+          >
+            <p className="max-w-3xl text-sm leading-7 text-ink/75">
+              {project.description}
+            </p>
+            {project.responsibilities?.length > 0 && (
+              <div className="mt-6">
+                <Detail
+                  title="MY INVOLVEMENT"
+                  items={project.responsibilities}
+                  numbered
+                />
+              </div>
+            )}
+            {project.technologies?.length > 0 && (
+              <div className="mt-7 border-t border-ink/10 pt-5">
+                <h6 className="label-mono mb-4 text-stone">
+                  TECHNOLOGY STACK
+                </h6>
 
-      <div className="border-t border-ink/10 px-5 pb-6 pt-5 sm:px-6">
-        <p className="max-w-3xl text-sm leading-7 text-ink/75">
-          {project.description}
-        </p>
-
-        {project.responsibilities?.length > 0 && (
-          <div className="mt-6">
-            <Detail
-              title="My involvement"
-              items={project.responsibilities}
-              numbered
-            />
+                <TechStack technologies={project.technologies} />
+              </div>
+            )}
           </div>
-        )}
-
-        {project.technologies?.length > 0 && (
-          <div className="mt-7 border-t border-ink/10 pt-5">
-            <h6 className="label-mono mb-4 text-stone">
-              TECHNOLOGY STACK
-            </h6>
-            <TechStack technologies={project.technologies} />
-          </div>
-        )}
+        </div>
       </div>
-    </details>
+    </div>
   );
 }
+
 
 export function ExperienceTimeline({
   entries,
@@ -129,11 +163,9 @@ export function ExperienceTimeline({
           key={`${entry.company}-${i}`}
           className="relative pb-14 pl-6 last:pb-0 sm:pl-10"
         >
-          {/* Timeline marker */}
           <span className="absolute -left-1.25 top-3 size-2.25 rounded-full border-2 border-vermilion bg-[#FFF9F2]" />
 
           <Reveal>
-            {/* Experience header */}
             <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-start">
               <div>
                 <p className="label-mono mb-3 text-vermilion">
@@ -158,7 +190,6 @@ export function ExperienceTimeline({
 
             {!compact && (
               <div className="mt-9 space-y-10">
-                {/* Responsibilities and contributions */}
                 <div className="grid gap-9 border-t border-ink/10 pt-7 md:grid-cols-2 md:gap-12">
                   <Detail
                     title="RESPONSIBILITIES"
@@ -171,8 +202,6 @@ export function ExperienceTimeline({
                     numbered
                   />
                 </div>
-
-                {/* Projects */}
                 {entry.projects && entry.projects.length > 0 && (
                   <section>
                     <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-ink/10 pb-4">
@@ -201,8 +230,6 @@ export function ExperienceTimeline({
                     </div>
                   </section>
                 )}
-
-                {/* Company-wide technologies */}
                 <section className="border-t border-ink/10 pt-6">
                   <p className="label-mono mb-5 text-stone">
                     TECHNOLOGIES & TOOLS
